@@ -1,0 +1,2 @@
+# SPA fallback — Cloudflare serves /assets/* as static files first
+/*    /index.html    200

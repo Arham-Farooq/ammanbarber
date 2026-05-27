@@ -1,0 +1,665 @@
+/* ─── Global Cloud Layer UI Stylesheet ─── */
+
+/* --- Toast Notification Containers --- */
+.amman-toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: min(380px, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.amman-toast {
+  pointer-events: auto;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  animation: amman-toast-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.amman-toast-success {
+  background: rgba(20, 83, 45, 0.85);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #e8f5e9;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.amman-toast-error {
+  background: rgba(69, 10, 10, 0.85);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #ffebee;
+}
+
+.amman-toast-info {
+  background: rgba(17, 24, 39, 0.9);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  color: #fffdf5;
+}
+
+@keyframes amman-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- Glassmorphic Dialog Overlays & Modals --- */
+.amman-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.amman-modal-card {
+  background: rgba(18, 18, 18, 0.95);
+  border: 1px solid rgba(201, 162, 39, 0.28);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 460px;
+  color: #f5f5f5;
+  box-shadow: 0 24px 75px rgba(0, 0, 0, 0.8), 0 0 40px rgba(201, 162, 39, 0.05);
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+.amman-modal-header {
+  margin-bottom: 1.5rem;
+}
+
+.amman-modal-header h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+}
+
+.amman-modal-header p {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Pre-upload Preview Component */
+.amman-modal-preview-container {
+  aspect-ratio: 16/10;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+#amman-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* File Metadata Grid */
+.amman-modal-meta-grid {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.amman-meta-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  gap: 1rem;
+}
+
+.amman-meta-item strong {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+}
+
+.amman-meta-item span {
+  color: #f3f4f6;
+  text-align: right;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.amman-meta-item .amman-destination {
+  color: #c9a227;
+}
+
+/* Premium Buttons & Hover Micro-animations */
+.amman-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.amman-btn {
+  flex: 1;
+  padding: 0.85rem 1.25rem !important;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.amman-btn-gold {
+  background: linear-gradient(135deg, #c9a227, #b2881a);
+  color: #000000 !important;
+  border: none;
+  box-shadow: 0 4px 15px rgba(201, 162, 39, 0.3);
+}
+
+.amman-btn-gold:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #dac140, #c9a227);
+  box-shadow: 0 6px 20px rgba(201, 162, 39, 0.45);
+}
+
+.amman-btn-gold:active {
+  transform: translateY(0);
+}
+
+.amman-btn-outline {
+  background: transparent;
+  color: #d1d5db !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.amman-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff !important;
+}
+
+/* --- Progress Overlay & Rotating Spinners --- */
+.amman-upload-spinner {
+  width: 44px;
+  height: 44px;
+  margin: 0.5rem auto 1.5rem;
+  border: 3.5px solid rgba(201, 162, 39, 0.12);
+  border-top-color: #c9a227;
+  border-radius: 50%;
+  animation: amman-spin 0.75s linear infinite;
+  box-shadow: 0 0 15px rgba(201, 162, 39, 0.05);
+}
+
+@keyframes amman-spin {
+  to { transform: rotate(360deg); }
+}
+
+.amman-upload-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.amman-upload-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c9a227, #f7d05c);
+  border-radius: 99px;
+  transition: width 0.2s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+.amman-upload-percent {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #c9a227;
+}
+
+/* --- Cloud Connection Status & Diagnostics Panel --- */
+.amman-diag-panel {
+  background: rgba(20, 20, 20, 0.95) !important;
+  border: 1px solid rgba(201, 162, 39, 0.2) !important;
+  border-radius: 12px !important;
+  padding: 1.5rem !important;
+  margin: 1.25rem 0 2rem !important;
+  font-family: 'Inter', sans-serif !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.02) !important;
+  color: #e5e7eb !important;
+}
+
+.amman-diag-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  border-b: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding-bottom: 0.75rem !important;
+  margin-bottom: 0.75rem !important;
+  flex-wrap: wrap !important;
+}
+
+.amman-diag-header h4 {
+  margin: 0 !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+/* Pulsing Status Badges */
+.amman-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  padding: 0.35rem 0.75rem !important;
+  border-radius: 99px !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+}
+
+.amman-badge-online {
+  background: rgba(16, 185, 129, 0.1) !important;
+  color: #10b981 !important;
+  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+}
+
+.amman-badge-offline {
+  background: rgba(245, 158, 11, 0.1) !important;
+  color: #f59e0b !important;
+  border: 1px solid rgba(245, 158, 11, 0.25) !important;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: amman-pulse-green 1.6s infinite;
+}
+
+.pulse-dot-red {
+  width: 7px;
+  height: 7px;
+  background: #f59e0b;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  animation: amman-pulse-amber 1.6s infinite;
+}
+
+@keyframes amman-pulse-green {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes amman-pulse-amber {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+.status-desc {
+  font-size: 0.85rem !important;
+  line-height: 1.45 !important;
+  margin: 0 0 1rem 0 !important;
+}
+
+.text-green-300 { color: rgba(16, 185, 129, 0.85) !important; }
+.text-amber-300 { color: rgba(245, 158, 11, 0.85) !important; }
+
+.amman-diag-actions {
+  display: flex !important;
+  gap: 0.75rem !important;
+  flex-wrap: wrap !important;
+}
+
+.amman-btn-diag-action,
+.amman-btn-diag-setup {
+  padding: 0.6rem 1rem !important;
+  border-radius: 6px !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  border: none !important;
+  width: auto !important;
+}
+
+.amman-btn-diag-action {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.amman-btn-diag-action:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.amman-btn-diag-setup {
+  background: rgba(201, 162, 39, 0.1) !important;
+  color: #c9a227 !important;
+  border: 1px solid rgba(201, 162, 39, 0.25) !important;
+}
+
+.amman-btn-diag-setup:hover {
+  background: rgba(201, 162, 39, 0.2) !important;
+}
+
+/* Diagnostics Output Stream */
+.amman-diag-log {
+  margin-top: 1.25rem !important;
+  padding: 1rem !important;
+  background: #0a0a0a !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 8px !important;
+  font-size: 0.8rem !important;
+}
+
+.diag-loading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.mini-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #c9a227;
+  border-radius: 50%;
+  animation: amman-spin 0.6s linear infinite;
+}
+
+.diag-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 0 1rem 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.5rem !important;
+}
+
+.diag-list li {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 0.25rem 0 !important;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.03) !important;
+}
+
+.diag-list li span {
+  font-weight: 700 !important;
+}
+
+.diag-list li.ok { color: rgba(255, 255, 255, 0.9) !important; }
+.diag-list li.ok span { color: #10b981 !important; }
+.diag-list li.fail { color: rgba(255, 255, 255, 0.7) !important; }
+.diag-list li.fail span { color: #ef4444 !important; }
+
+.diag-error-box,
+.diag-success-box {
+  padding: 0.85rem !important;
+  border-radius: 6px !important;
+  font-size: 0.775rem !important;
+  line-height: 1.4 !important;
+}
+
+.diag-error-box {
+  background: rgba(239, 68, 68, 0.08) !important;
+  border: 1px solid rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+}
+
+.diag-error-box h5 {
+  margin: 0 0 0.4rem 0 !important;
+  font-weight: 700 !important;
+  color: #ef4444 !important;
+}
+
+.diag-error-box ol {
+  margin: 0 !important;
+  padding-left: 1.25rem !important;
+}
+
+.diag-success-box {
+  background: rgba(16, 185, 129, 0.08) !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+  color: #a7f3d0 !important;
+  text-align: center !important;
+  font-weight: 600 !important;
+}
+
+/* --- Setup Guide Modal Custom Layouts --- */
+.amman-guide-overlay {
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+.amman-guide-card {
+  background: #111111 !important;
+  border: 1px solid rgba(201, 162, 39, 0.25) !important;
+  border-radius: 16px !important;
+  width: 100% !important;
+  max-width: 680px !important;
+  max-height: 85vh !important;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9) !important;
+  font-family: 'Inter', sans-serif !important;
+  color: #e5e7eb !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.amman-guide-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 1.5rem 2rem !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.amman-guide-header h3 {
+  margin: 0 !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.amman-guide-close {
+  background: transparent !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-size: 2rem !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+  width: auto !important;
+}
+
+.amman-guide-close:hover {
+  color: #ffffff !important;
+}
+
+.amman-guide-content {
+  padding: 2rem !important;
+  overflow-y: auto !important;
+  flex: 1 !important;
+  box-sizing: border-box !important;
+}
+
+.amman-guide-content .intro {
+  font-size: 0.9rem !important;
+  line-height: 1.5 !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  margin: 0 0 1.75rem 0 !important;
+}
+
+.guide-step {
+  margin-bottom: 2rem !important;
+}
+
+.guide-step h4 {
+  margin: 0 0 0.75rem 0 !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  color: #c9a227 !important;
+}
+
+.guide-step p,
+.guide-step li {
+  font-size: 0.85rem !important;
+  line-height: 1.55 !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.guide-step ol {
+  margin: 0 0 1rem 0 !important;
+  padding-left: 1.25rem !important;
+}
+
+.guide-step a {
+  color: #c9a227 !important;
+  text-decoration: underline !important;
+}
+
+.guide-step a:hover {
+  color: #ffd75c !important;
+}
+
+.guide-step strong {
+  color: #ffffff !important;
+}
+
+.guide-step code {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  padding: 0.15rem 0.35rem !important;
+  border-radius: 4px !important;
+  font-family: monospace !important;
+}
+
+/* Scrollable Code Snippet Block */
+.code-box {
+  background: #080808 !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 8px !important;
+  padding: 1.25rem !important;
+  overflow-x: auto !important;
+  margin: 0.75rem 0 1rem 0 !important;
+}
+
+.code-box code {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  font-size: 0.8rem !important;
+  color: #e5e7eb !important;
+  line-height: 1.5 !important;
+  white-space: pre !important;
+}
+
+.guide-step .note {
+  border-left: 3px solid #c9a227 !important;
+  background: rgba(201, 162, 39, 0.05) !important;
+  padding: 0.75rem 1rem !important;
+  border-radius: 0 6px 6px 0 !important;
+  color: #ffd05c !important;
+  margin-top: 1rem !important;
+}
+
+/* CSS Keyframe Micro-animations */
+.animate-scale-in {
+  animation: amman-scale-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: amman-fade-in 0.25s ease-out forwards;
+}
+
+@keyframes amman-scale-in {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes amman-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Touch targets and mobile viewport adaptations */
+@media (max-width: 640px) {
+  .amman-modal-card {
+    padding: 1.5rem !important;
+    max-width: 100% !important;
+  }
+  
+  .amman-modal-actions {
+    flex-direction: column !important;
+  }
+  
+  .amman-modal-actions .amman-btn {
+    width: 100% !important;
+  }
+
+  .amman-guide-card {
+    max-height: 95vh !important;
+  }
+
+  .amman-guide-content {
+    padding: 1.25rem !important;
+  }
+
+  .amman-guide-header {
+    padding: 1rem 1.25rem !important;
+  }
+
+  .amman-diag-panel {
+    padding: 1rem !important;
+  }
+
+  .amman-diag-actions {
+    flex-direction: column !important;
+  }
+
+  .amman-btn-diag-action,
+  .amman-btn-diag-setup {
+    width: 100% !important;
+    text-align: center !important;
+  }
+}

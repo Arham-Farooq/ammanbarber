@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark light" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="format-detection" content="email=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Amman Hair Dresser" />
+
+    <title>Amman Hair Dresser | Best Barbershop in Gulshan-e-Iqbal, Karachi</title>
+    <meta name="description" content="Premium barbershop in Gulshan-e-Iqbal, Karachi. Expert haircuts, beard trims, hot towel shaves & luxury grooming at Amman Hair Dresser. Book your appointment today." />
+    <meta name="keywords" content="barbershop in karachi, barbershop gulshan e iqbal, gulshan e iqbal karachi barber, hair salon karachi, mens haircut karachi, beard trim karachi, amman hair dresser" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="geo.region" content="PK-SD" />
+    <meta name="geo.placename" content="Gulshan-e-Iqbal, Karachi" />
+
+    <meta property="og:title" content="Amman Hair Dresser | Barbershop in Gulshan-e-Iqbal, Karachi" />
+    <meta property="og:description" content="Premium barbershop in Gulshan-e-Iqbal, Karachi. Expert cuts, beard grooming & luxury styling." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_PK" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Amman Hair Dresser | Barbershop in Karachi" />
+    <meta name="twitter:description" content="Premium barbershop in Gulshan-e-Iqbal, Karachi. Book your grooming appointment today." />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://formspree.io" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <link rel="stylesheet" href="/assets/amman-cloud.css" />
+    <link rel="stylesheet" crossorigin href="/assets/index-DuwHJzRh.css" />
+    <link rel="stylesheet" crossorigin href="/assets/mobile-fixes.css" />
+
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BYbx6iT9.js" />
+    <link rel="modulepreload" crossorigin href="/assets/ui-components-wlpZOuA9.js" />
+    <link rel="modulepreload" crossorigin href="/assets/vendor-other-BHSv9RG9.js" />
+    <link rel="modulepreload" crossorigin href="/assets/vendor-ihxdBzdH.js" />
+    <link rel="modulepreload" crossorigin href="/assets/index-CD6dfjQL.js" />
+
+    <style>
+      #amman-boot-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        background: #0a0a0a;
+        color: #e5e5e5;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      #amman-boot-screen .spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(201, 162, 39, 0.2);
+        border-top-color: #c9a227;
+        border-radius: 50%;
+        animation: amman-boot-spin 0.8s linear infinite;
+      }
+      @keyframes amman-boot-spin {
+        to { transform: rotate(360deg); }
+      }
+      #amman-boot-error {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        padding: 2rem;
+        background: #0a0a0a;
+        color: #fecaca;
+        font-family: Inter, system-ui, sans-serif;
+        overflow: auto;
+      }
+      #amman-boot-error h2 { color: #f5f5f5; margin-top: 0; }
+      #amman-boot-error code { background: #1a1a1a; padding: 0.2em 0.4em; border-radius: 4px; }
+      #amman-boot-error .hint { color: #a3a3a3; font-size: 0.9rem; margin-top: 1.5rem; }
+    </style>
+  </head>
+  <body>
+    <div id="amman-boot-screen" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading Amman Hair Dresser…</p>
+    </div>
+
+    <div id="amman-boot-error" role="alert">
+      <h2>Website failed to load</h2>
+      <p id="amman-boot-error-msg">A script error prevented the app from starting.</p>
+      <p class="hint">
+        Open browser DevTools (F12) → Console for details.<br />
+        On Cloudflare Pages: set output directory to <code>public</code> and ensure
+        <code>amman-config.js</code> is deployed (copy from <code>amman-config.example.js</code>).
+      </p>
+      <button type="button" onclick="location.reload()" style="margin-top:1rem;padding:0.5rem 1rem;cursor:pointer;">
+        Reload page
+      </button>
+    </div>
+
+    <div id="root"></div>
+
+    <!-- Config: safe fallback if file missing on Cloudflare -->
+    <script>window.AMMAN_CONFIG = window.AMMAN_CONFIG || {};</script>
+    <script src="/amman-config.js" onerror="console.warn('[Amman] amman-config.js not found — cloud sync disabled')"></script>
+
+    <!-- Firebase (optional — app works without it) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" crossorigin="anonymous"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" crossorigin="anonymous"></script>
+
+    <script type="module" src="/assets/amman-cloud-storage.js"></script>
+
+    <script type="module">
+      (async function bootApp() {
+        var bootScreen = document.getElementById("amman-boot-screen");
+        var bootError = document.getElementById("amman-boot-error");
+        var bootErrorMsg = document.getElementById("amman-boot-error-msg");
+
+        function showError(msg) {
+          if (bootScreen) bootScreen.style.display = "none";
+          if (bootError) {
+            bootError.style.display = "block";
+            if (bootErrorMsg) bootErrorMsg.textContent = msg;
+          }
+        }
+
+        function hideBoot() {
+          if (bootScreen) bootScreen.style.display = "none";
+        }
+
+        try {
+          /* Never block the UI — max 2.5s wait for cloud layer */
+          var cloudReady = window.__ammanCloudReady || Promise.resolve({});
+          await Promise.race([
+            cloudReady,
+            new Promise(function (r) {
+              setTimeout(function () {
+                console.warn("[Amman] Cloud sync timeout — starting app anyway");
+                r({});
+              }, 2500);
+            }),
+          ]);
+
+          await import("/assets/index-CD6dfjQL.js");
+          hideBoot();
+        } catch (err) {
+          console.error("[Amman] Boot failed:", err);
+          showError(
+            (err && err.message) ||
+              "Failed to load application scripts. Check that /assets/*.js files are deployed."
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>
